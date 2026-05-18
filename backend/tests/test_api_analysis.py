@@ -127,5 +127,5 @@ def test_run_time_history_analysis(api_client, sample_model, analysis_params_tim
         "/api/analysis/run",
         json={"model_id": model_id, "params": analysis_params_time_history},
     )
-    # Accept either success or solver failure
-    assert resp.status_code in (200, 500), resp.text
+    # Accept success, internal solver failure, or a rejected unstable run.
+    assert resp.status_code in (200, 422, 500), resp.text

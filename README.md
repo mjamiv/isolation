@@ -60,13 +60,45 @@ pip install openseespy fastapi 'uvicorn[standard]' numpy scipy pydantic pydantic
 
 API server: `http://localhost:8000`
 
+### MCP Server
+
+Remote agent access uses a dedicated MCP HTTP server that mirrors the TW Toolbox pattern:
+
+```bash
+cd backend
+uvicorn mcp_server.sse_server:app --host 0.0.0.0 --port 8082
+```
+
+Health check: `http://localhost:8082/health`
+
+| Transport | URL |
+|-----------|-----|
+| Streamable HTTP | `http://localhost:8082/mcp` |
+| Legacy SSE | `http://localhost:8082/sse` |
+
+Available tools include `validate_isovis_model`, `run_static_analysis`,
+`run_modal_analysis`, `run_pushover_analysis`, `run_time_history_analysis`, and
+`run_isolated_vs_fixed_comparison`.
+
+Azure Container Apps deployment files live under `infra/` and follow the
+TW Toolbox MCP pattern. Build/push the `backend/Dockerfile.mcp` image as
+`isovis-mcp:<tag>`, update `infra/main.bicepparam`, then deploy with:
+
+```bash
+az deployment group create \
+  -g rg-poc-scus-ipe \
+  -f infra/main.bicep \
+  -p infra/main.bicepparam
+```
+
 ### Docker (All Services)
 
 ```bash
 docker-compose up
 ```
 
-Starts backend API and Redis. Run the frontend separately with `cd frontend && npm run dev`.
+Starts backend API, MCP server, and Redis. Run the frontend separately with
+`cd frontend && npm run dev`.
 
 ### Production Hardening
 
@@ -88,6 +120,9 @@ cd backend && pytest
 ./start-backend.sh &
 python3 tests/integration_test.py
 
+# MCP tests
+cd backend && python -m pytest tests/test_mcp_registry.py tests/test_mcp_tools.py -q
+
 # Type checking
 cd frontend && npx tsc --noEmit
 
@@ -102,6 +137,7 @@ Pre-commit hooks (husky + lint-staged) run ESLint and Prettier on staged `.ts`/`
 ```
 isolation/
   archive/legacy-analysis/   # Archived study outputs and reports
+  infra/                     # Azure Container Apps deployment for MCP
   frontend/
     public/models/           # Preset model JSONs
     src/
@@ -127,6 +163,7 @@ isolation/
       routers/               # API route handlers
       services/              # OpenSeesPy solver
       schemas/               # Pydantic models
+    mcp_server/              # MCP registry, stdio, Streamable HTTP, and SSE server
     tests/                   # Backend unit tests
   tests/                     # Integration tests
 ```

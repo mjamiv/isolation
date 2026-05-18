@@ -23,6 +23,29 @@ services:
         limits:
           memory: 2G
 
+  mcp:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.mcp
+      platforms:
+        - linux/amd64
+    ports:
+      - "8082:8082"
+    volumes:
+      - ./backend:/app
+    environment:
+      - CORS_ORIGINS=["http://localhost:5173","http://localhost:3000"]
+    command: uvicorn mcp_server.sse_server:app --host 0.0.0.0 --port 8082 --reload
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+
   redis:
     image: redis:7-alpine
     # Redis should not be exposed to host in production.

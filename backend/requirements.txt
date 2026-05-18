@@ -10,3 +10,5 @@ python-multipart==0.0.22
 websockets==16.0
 sectionproperties==3.4.0
 celery[redis]==5.4.0
+mcp==1.26.0
+sse-starlette==3.2.0
