@@ -84,7 +84,7 @@ function ShearArrow({
     const q = new THREE.Quaternion();
     q.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
     return q;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [dir.x, dir.y, dir.z]);
 
   const shaftLength = arrowLength - headLength;

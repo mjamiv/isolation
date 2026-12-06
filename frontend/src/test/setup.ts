@@ -7,7 +7,7 @@
  */
 
 import { vi } from 'vitest';
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 
 // ---------------------------------------------------------------------------
 // Mock WebGL context — Three.js attempts to create a WebGL canvas on import.

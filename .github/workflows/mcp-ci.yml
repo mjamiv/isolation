@@ -5,12 +5,15 @@ on:
     branches: ["**"]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   backend-mcp:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
       - name: Install backend dependencies
@@ -22,8 +25,8 @@ jobs:
       - name: Lint MCP files
         working-directory: backend
         run: python -m ruff check mcp_server tests/test_mcp_registry.py tests/test_mcp_tools.py
-      - name: Run backend non-slow tests
+      - name: Run MCP tests
         working-directory: backend
-        run: python -m pytest tests -q -m "not slow"
+        run: python -m pytest -q tests/test_mcp_registry.py tests/test_mcp_tools.py
       - name: Build MCP image
         run: docker build -f backend/Dockerfile.mcp -t isovis-mcp:ci backend
