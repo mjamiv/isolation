@@ -204,7 +204,7 @@ export function BentBuildDialog({ open, onOpenChange }: BentBuildDialogProps) {
     while (parts.length < numSpans) parts.push(parts[parts.length - 1] ?? '80');
     setSpanLengthsStr(parts.slice(0, numSpans).join(', '));
     // Intentional: only resize when span count changes; preserve user-typed values otherwise.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [numSpans]);
 
   // Auto-resize column heights text when numPiers changes
@@ -220,7 +220,7 @@ export function BentBuildDialog({ open, onOpenChange }: BentBuildDialogProps) {
     while (parts.length < numPiers) parts.push(parts[parts.length - 1] ?? '20');
     setColumnHeightsStr(parts.slice(0, numPiers).join(', '));
     // Intentional: only resize with pier count changes, not every text edit.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [numPiers]);
 
   // Build alignment param (undefined = straight bridge, backward compat)
